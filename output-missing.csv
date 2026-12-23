@@ -1,0 +1,2 @@
+sample_id,timestamp,sensor,value,threshold,status,state,reason
+TEST-0001,2026-01-01T08:00:00Z,voltage,,60,open,ERROR,missing value

@@ -1,0 +1,34 @@
+$ python simulator.py
+SAMPLE-0001 voltage value=42V threshold=60V -> NORMAL (value at or below threshold)
+SAMPLE-0002 current value=14A threshold=57A -> NORMAL (value at or below threshold)
+SAMPLE-0003 temperature value=71degC threshold=56degC -> ALERT (value above threshold)
+SAMPLE-0004 voltage value=87V threshold=48V -> ALERT (value above threshold)
+SAMPLE-0005 temperature value=17degC threshold=48degC -> NORMAL (value at or below threshold)
+SAMPLE-0006 temperature value=25degC threshold=57degC -> NORMAL (value at or below threshold)
+SAMPLE-0007 temperature value=82degC threshold=59degC -> ALERT (value above threshold)
+SAMPLE-0008 current value=59A threshold=42A -> ALERT (value above threshold)
+SAMPLE-0009 voltage value=73V threshold=50V -> ALERT (value above threshold)
+SAMPLE-0010 current value=22A threshold=40A -> NORMAL (value at or below threshold)
+SAMPLE-0011 voltage value=36V threshold=51V -> NORMAL (value at or below threshold)
+SAMPLE-0012 voltage value=74V threshold=57V -> ALERT (value above threshold)
+SAMPLE-0013 current value=9A threshold=57A -> NORMAL (value at or below threshold)
+SAMPLE-0014 voltage value=56V threshold=51V -> ALERT (value above threshold)
+SAMPLE-0015 temperature value=73degC threshold=40degC -> ALERT (value above threshold)
+SAMPLE-0016 voltage value=19V threshold=54V -> NORMAL (value at or below threshold)
+SAMPLE-0017 temperature value=6degC threshold=41degC -> NORMAL (value at or below threshold)
+SAMPLE-0018 current value=72A threshold=51A -> ALERT (value above threshold)
+SAMPLE-0019 temperature value=54degC threshold=53degC -> ALERT (value above threshold)
+SAMPLE-0020 voltage value=26V threshold=52V -> NORMAL (value at or below threshold)
+SAMPLE-0021 temperature value=92degC threshold=52degC -> ALERT (value above threshold)
+SAMPLE-0022 current value=35A threshold=50A -> NORMAL (value at or below threshold)
+SAMPLE-0023 current value=52A threshold=41A -> ALERT (value above threshold)
+SAMPLE-0024 temperature value=85degC threshold=52degC -> ALERT (value above threshold)
+Total 24: NORMAL 11, ALERT 13, ERROR 0
+
+$ python simulator.py test-missing.csv output-missing.csv
+TEST-0001 voltage value=V threshold=60V -> ERROR (missing value)
+Total 1: NORMAL 0, ALERT 0, ERROR 1
+
+$ python simulator.py test-invalid.csv output-invalid.csv
+TEST-0002 voltage value=500V threshold=60V -> ERROR (out of range 0-100)
+Total 1: NORMAL 0, ALERT 0, ERROR 1
